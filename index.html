@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="th"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6d3fd6">
+<title>สั่งเสียงประกาศ · โรงเรียนบ้านท่าสี</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600&family=Sarabun:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Sarabun",sans-serif;color:#1b1340;background:linear-gradient(160deg,#eef0ff,#fdf0ff 60%,#fff6ea);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#6d3fd6,#d64fa5);display:grid;place-items:center;font-size:24px}
+h1{font-family:"Mitr";font-weight:600;font-size:20px;margin:0;line-height:1.2}
+.sub{font-size:13px;color:#6b6b8a;font-weight:700}
+.out{margin-left:auto;border:0;background:#fff;border-radius:10px;padding:7px 10px;font:inherit;font-weight:700;color:#6b6b8a}
+.card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(60,40,140,.08)}
+.card h2{font-family:"Mitr";font-weight:600;font-size:17px;margin:0 0 10px}
+.status{display:flex;align-items:center;gap:12px}
+.dot{width:16px;height:16px;border-radius:50%;background:#bbb;flex:none;box-shadow:0 0 0 5px #eee}
+.dot.on{background:#12b76a;box-shadow:0 0 0 5px #d7f5e6}.dot.off{background:#e11d2e;box-shadow:0 0 0 5px #fde1e1}
+.st1{font-weight:800;font-size:17px}.st2{font-size:13px;color:#6b6b8a;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b{border:0;border-radius:16px;padding:14px 10px;font:inherit;font-weight:800;font-size:16px;background:#f2f0ff;color:#2a1466;text-align:left;line-height:1.25;min-height:64px}
+.b .i{font-size:24px;display:block;margin-bottom:2px}
+.b.m{background:#e9f7ff;color:#0b4a6f}.b:active{transform:scale(.97)}
+.stop{width:100%;border:0;border-radius:18px;padding:16px;font:inherit;font-weight:800;font-size:19px;background:#e11d2e;color:#fff;box-shadow:0 5px 0 #a3121f}
+.stop:active{transform:translateY(3px);box-shadow:0 2px 0 #a3121f}
+.rec{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.recbtn{border:0;border-radius:18px;padding:16px;font:inherit;font-weight:800;font-size:18px;background:#6d3fd6;color:#fff}
+.recbtn.on{background:#e11d2e;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.75}}
+.timer{text-align:center;font-family:"Mitr";font-size:28px;font-weight:600}
+.row2{display:flex;gap:8px}.row2 button{flex:1}
+.g{border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:16px;background:#f2f0ff;color:#2a1466}
+.ok{background:#12b76a;color:#fff}
+audio{width:100%}
+.hide{display:none!important}
+.login input{width:100%;padding:14px;border-radius:14px;border:1px solid #d6d6e6;font:inherit;font-size:18px;margin:6px 0 12px}
+.login .recbtn{width:100%}
+.err{color:#b42318;font-weight:700;min-height:20px;font-size:14px}
+.toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:536px;margin:0 auto;background:#1b1340;color:#fff;border-radius:16px;padding:14px 16px;font-weight:700;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:20}
+.toast.good{background:#0a7d49}.toast.bad{background:#b42318}
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.45);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
+.sheet{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:536px}
+.sheet .q{font-family:"Mitr";font-weight:600;font-size:19px;margin-bottom:6px}
+.sheet .d{font-size:15px;color:#444;margin-bottom:14px;line-height:1.45}
+.hint{font-size:13px;color:#6b6b8a;font-weight:700;margin-top:6px}
+</style>
+</head><body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🔔</div>
+    <div><h1>สั่งเสียงประกาศ</h1><div class="sub">โรงเรียนบ้านท่าสี · เสียงออกลำโพงที่โรงเรียน</div></div>
+    <button class="out hide" id="btnOut">ออก</button>
+  </div>
+
+  <!-- เข้าสู่ระบบ -->
+  <div class="card login" id="loginCard">
+    <h2>🔒 ใส่รหัสผ่าน</h2>
+    <input id="pass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password">
+    <div class="err" id="loginErr"></div>
+    <button class="recbtn" id="btnLogin">เข้าใช้งาน</button>
+    <div class="hint">ใส่ครั้งเดียว มือถือเครื่องนี้จะจำไว้</div>
+  </div>
+
+  <div id="app" class="hide">
+    <div class="card status">
+      <div class="dot" id="dot"></div>
+      <div><div class="st1" id="st1">กำลังตรวจสอบ…</div><div class="st2" id="st2"></div></div>
+    </div>
+
+    <div class="card">
+      <h2>🎵 เล่นเพลง (ไม่มีเสียงบอกเวลา)</h2>
+      <div class="grid" id="musicGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>📣 ประกาศด่วน</h2>
+      <div class="grid" id="quickGrid"></div>
+    </div>
+
+    <div class="card rec">
+      <h2>🎙 อัดเสียงตัวเองแล้วประกาศ</h2>
+      <div class="timer" id="recTime">0:00</div>
+      <button class="recbtn" id="btnRec">● เริ่มอัดเสียง</button>
+      <div id="recDone" class="hide rec">
+        <audio id="preview" controls></audio>
+        <div class="row2"><button class="g" id="btnAgain">↺ อัดใหม่</button><button class="g ok" id="btnSendRec">ส่งไปประกาศ</button></div>
+      </div>
+      <div class="hint">อัดได้นานสุด 1 นาที · กดฟังเสียงตัวเองก่อนส่ง</div>
+    </div>
+
+    <button class="stop" id="btnStop">■ หยุดเสียงทั้งหมด</button>
+  </div>
+</div>
+
+<div class="modal hide" id="modal"><div class="sheet">
+  <div class="q" id="mQ"></div><div class="d" id="mD"></div>
+  <div class="row2"><button class="g" id="mNo">ยกเลิก</button><button class="g ok" id="mYes">ยืนยัน เล่นเลย</button></div>
+</div></div>
+<div class="toast hide" id="toast"></div>
+
+<script src="config.js"></script>
+<script>
+const C = window.APP_CONFIG || {};
+const AUTH = window.RM_AUTH_URL || "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword";
+const REFRESH = window.RM_REFRESH_URL || "https://securetoken.googleapis.com/v1/token";
+const DB = (C.databaseURL || "").replace(/\/+$/, "");
+const LS = "school-remote-phone-v1";
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const MUSIC = [
+  { key:"fives",     icon:"🧹", label:"เพลง 5ส" },
+  { key:"assembly",  icon:"🚩", label:"เพลงเข้าแถว" },
+  { key:"brushing",  icon:"🪥", label:"เพลงแปรงฟัน" },
+  { key:"dismissal", icon:"🏠", label:"เสียงออดเลิกเรียน" },
+];
+const QUICK = [
+  { key:"a1", icon:"👩‍🏫", label:"ประชุมครู",      text:"เรียนคุณครูโรงเรียนบ้านท่าสีทุกท่านค่ะ ขอเชิญเข้าร่วมประชุมที่ห้องประชุม ณ เวลานี้ด้วยค่ะ ขอบคุณค่ะ" },
+  { key:"b2", icon:"🚩",  label:"รวมแถวเสาธง",    text:"ขอให้นักเรียนทุกคนไปรวมกันที่หน้าเสาธงค่ะ" },
+  { key:"c3", icon:"🏆",  label:"นักเรียนแข่งขัน", text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมการแข่งขัน ไปรวมกันที่จุดนัดหมาย ในเวลานี้ด้วยค่ะ" },
+  { key:"e5", icon:"👪",  label:"ประชุมผู้ปกครอง", text:"ขอเรียนเชิญผู้ปกครองนักเรียนทุกท่าน เข้าร่วมประชุมที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
+  { key:"d4", icon:"🔊",  label:"ทดสอบระบบเสียง", text:"ทดสอบระบบเสียงประกาศ โรงเรียนบ้านท่าสี ค่ะ หากได้ยินเสียงนี้ชัดเจน แสดงว่าระบบทำงานปกติ ขอบคุณค่ะ" },
+];
+
+let st = {}; try{ st = JSON.parse(localStorage.getItem(LS) || "{}"); }catch(e){}
+const save = () => { try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} };
+let token = null, tokenAt = 0;
+
+/* ---------- toast + ยืนยัน ---------- */
+let toastT;
+function toast(msg, cls, ms){ const t = $("toast"); t.textContent = msg; t.className = "toast " + (cls || ""); clearTimeout(toastT); if (ms !== 0) toastT = setTimeout(() => t.classList.add("hide"), ms || 3500); }
+function confirmBox(q, d){
+  return new Promise(res => {
+    $("mQ").textContent = q; $("mD").textContent = d || ""; $("modal").classList.remove("hide");
+    const done = v => { $("modal").classList.add("hide"); $("mYes").onclick = $("mNo").onclick = null; res(v); };
+    $("mYes").onclick = () => done(true); $("mNo").onclick = () => done(false);
+  });
+}
+
+/* ---------- ล็อกอิน ---------- */
+async function post(url, body, form){
+  const r = await fetch(url, { method:"POST", headers:{ "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" },
+    body: form ? new URLSearchParams(body).toString() : JSON.stringify(body) });
+  const j = await r.json(); if (!r.ok) throw new Error((j.error && j.error.message) || r.status); return j;
+}
+async function getToken(){
+  if (token && Date.now() - tokenAt < 45 * 60 * 1000) return token;
+  const j = await post(REFRESH + "?key=" + C.apiKey, { grant_type:"refresh_token", refresh_token: st.refresh }, true);
+  token = j.id_token; tokenAt = Date.now(); st.refresh = j.refresh_token; save(); return token;
+}
+$("btnLogin").onclick = async () => {
+  const p = $("pass").value; if (!p){ $("loginErr").textContent = "กรุณาใส่รหัสผ่าน"; return; }
+  $("loginErr").textContent = "กำลังเข้าสู่ระบบ…";
+  try{
+    const j = await post(AUTH + "?key=" + C.apiKey, { email: C.email, password: p, returnSecureToken: true });
+    st.refresh = j.refreshToken; token = j.idToken; tokenAt = Date.now(); save(); $("pass").value = ""; showApp();
+  }catch(e){ $("loginErr").textContent = /PASSWORD|CREDENTIAL|EMAIL/.test(e.message) ? "รหัสผ่านไม่ถูกต้อง" : "เข้าไม่ได้ (เช็กอินเทอร์เน็ต)"; }
+};
+$("pass").addEventListener("keydown", e => { if (e.key === "Enter") $("btnLogin").click(); });
+$("btnOut").onclick = async () => { if (await confirmBox("ออกจากระบบ?", "ครั้งต่อไปต้องใส่รหัสผ่านใหม่")){ st = {}; save(); token = null; location.reload(); } };
+function showApp(){ $("loginCard").classList.add("hide"); $("app").classList.remove("hide"); $("btnOut").classList.remove("hide"); pollStatus(); }
+
+/* ---------- สถานะคอมโรงเรียน ---------- */
+let lastStatus = null;
+async function pollStatus(){
+  try{
+    const t = await getToken();
+    const r = await fetch(DB + "/status.json?auth=" + t);
+    if (r.status === 401){ $("st1").textContent = "สิทธิ์ไม่ถูกต้อง"; return; }
+    const s = await r.json(); lastStatus = s;
+    const online = s && s.at && Math.abs(Date.now() - s.at) < 75000;
+    $("dot").className = "dot " + (online ? "on" : "off");
+    $("st1").textContent = online ? "คอมโรงเรียนออนไลน์อยู่" : "คอมโรงเรียนไม่ได้เชื่อมต่อ";
+    $("st2").textContent = !online ? (s && s.at ? "ติดต่อล่าสุด " + new Date(s.at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}) + " น." : "ยังไม่เคยเชื่อมต่อ")
+      : (!s.running ? "⚠ ยังไม่ได้กด “เริ่มระบบ” ที่คอม" : s.playing ? "🔊 กำลังเล่น: " + s.playing : "พร้อมรับคำสั่ง");
+  }catch(e){ $("dot").className = "dot off"; $("st1").textContent = "มือถือไม่มีอินเทอร์เน็ต"; $("st2").textContent = ""; }
+}
+setInterval(() => { if (st.refresh && !document.hidden) pollStatus(); }, 8000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && st.refresh) pollStatus(); });
+
+/* ---------- ส่งคำสั่ง ---------- */
+async function send(cmd, label){
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  toast("กำลังส่ง: " + label + " …", "", 0);
+  try{
+    const t = await getToken();
+    const r = await fetch(DB + "/cmd.json?auth=" + t, { method:"PUT", body: JSON.stringify(Object.assign({ id, by:"มือถือ", at:{".sv":"timestamp"} }, cmd)) });
+    if (!r.ok) throw new Error(r.status === 413 ? "ไฟล์ใหญ่เกินไป" : "ส่งไม่สำเร็จ (" + r.status + ")");
+    for (let i = 0; i < 15; i++){
+      await sleep(1000);
+      const a = await (await fetch(DB + "/ack.json?auth=" + t)).json();
+      if (a && a.id === id){
+        if (a.ok) toast("✓ " + label + " · คอมโรงเรียนเล่นแล้ว", "good");
+        else toast("✕ " + label + " · " + (a.msg || "เล่นไม่สำเร็จ"), "bad", 6000);
+        pollStatus(); return true;
+      }
+    }
+    toast("✕ คอมโรงเรียนไม่ตอบ (อาจปิดเครื่องหรือไม่มีเน็ต)", "bad", 6000);
+  }catch(e){ toast("✕ " + e.message, "bad", 6000); }
+  pollStatus(); return false;
+}
+function makeBtn(o, cls, onclick){ const b = document.createElement("button"); b.className = "b " + cls; b.innerHTML = '<span class="i">' + o.icon + '</span>' + o.label; b.onclick = onclick; return b; }
+MUSIC.forEach(m => $("musicGrid").appendChild(makeBtn(m, "m", async () => {
+  if (await confirmBox("เล่น " + m.label + " ?", "เพลงที่กำลังเล่นอยู่จะหยุด แล้วเล่นเพลงนี้ที่ลำโพงโรงเรียนทันที")) send({ type:"music", key:m.key }, m.label);
+})));
+QUICK.forEach(q => $("quickGrid").appendChild(makeBtn(q, "", async () => {
+  if (await confirmBox("ประกาศ " + q.label + " ?", "“" + q.text + "”")) send({ type:"quick", key:q.key }, q.label);
+})));
+$("btnStop").onclick = () => send({ type:"stop" }, "หยุดเสียงทั้งหมด");
+
+/* ---------- อัดเสียง ---------- */
+let rec = null, chunks = [], recBlob = null, recTimer = null, recStart = 0, stream = null;
+const MAX = 60;
+function pickMime(){ for (const m of ["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"]) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; return ""; }
+function fmt(s){ return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
+async function startRec(){
+  try{ stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
+  catch(e){ toast("✕ ใช้ไมโครโฟนไม่ได้ กรุณากดอนุญาตไมโครโฟน", "bad", 6000); return; }
+  const mime = pickMime(); chunks = [];
+  rec = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:40000 } : { audioBitsPerSecond:40000 });
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  rec.onstop = () => {
+    stream.getTracks().forEach(t => t.stop());
+    recBlob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+    $("preview").src = URL.createObjectURL(recBlob);
+    $("recDone").classList.remove("hide"); $("btnRec").classList.add("hide");
+  };
+  rec.start(); recStart = Date.now();
+  $("btnRec").textContent = "■ หยุดอัด"; $("btnRec").classList.add("on");
+  recTimer = setInterval(() => { const s = (Date.now() - recStart) / 1000; $("recTime").textContent = fmt(s) + " / 1:00"; if (s >= MAX) stopRec(); }, 200);
+}
+function stopRec(){ clearInterval(recTimer); if (rec && rec.state !== "inactive") rec.stop(); $("btnRec").textContent = "● เริ่มอัดเสียง"; $("btnRec").classList.remove("on"); }
+$("btnRec").onclick = () => { if (rec && rec.state === "recording") stopRec(); else startRec(); };
+$("btnAgain").onclick = () => { recBlob = null; $("preview").removeAttribute("src"); $("recDone").classList.add("hide"); $("btnRec").classList.remove("hide"); $("recTime").textContent = "0:00"; };
+$("btnSendRec").onclick = async () => {
+  if (!recBlob) return;
+  if (!(await confirmBox("ส่งเสียงนี้ไปประกาศ?", "เสียงที่อัดจะดังออกลำโพงที่โรงเรียนทันที"))) return;
+  const dataUrl = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(recBlob); });
+  if (dataUrl.length > 2500000){ toast("✕ เสียงยาวเกินไป ลองอัดให้สั้นลง", "bad", 6000); return; }
+  if (await send({ type:"rec", audio:dataUrl }, "เสียงที่อัด")) $("btnAgain").click();
+};
+
+/* ---------- เริ่มต้น ---------- */
+if (!C.apiKey || /ใส่/.test(C.apiKey)){ $("loginErr").textContent = "ยังไม่ได้ตั้งค่า config.js"; }
+else if (st.refresh) showApp();
+</script>
+</body></html>
