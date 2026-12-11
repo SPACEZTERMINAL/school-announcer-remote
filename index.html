@@ -49,18 +49,44 @@ audio{width:100%}
 .sheet .q{font-family:"Mitr";font-weight:600;font-size:19px;margin-bottom:6px}
 .sheet .d{font-size:15px;color:#444;margin-bottom:14px;line-height:1.45}
 .hint{font-size:13px;color:#6b6b8a;font-weight:700;margin-top:6px}
+
+/* ===== v6: ไอคอน + ภาพเคลื่อนไหว ===== */
+.logo{background:linear-gradient(135deg,#6d3fd6,#d64fa5,#ffb347,#6d3fd6);background-size:300% 300%;animation:grad 8s ease infinite}
+.logo svg{width:60%;height:60%;transform-origin:50% 8%;animation:swing 3.2s ease-in-out infinite}
+@keyframes swing{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}80%{transform:rotate(-12deg)}85%{transform:rotate(8deg)}90%{transform:rotate(-5deg)}}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card h2{display:flex;align-items:center;gap:9px}.card h2 small{font-family:"Sarabun";font-weight:700;font-size:13px;color:#8a89a6}
+.hi{width:30px;height:30px;border-radius:10px;display:inline-grid;place-items:center;color:#fff;flex:none;font-size:0}
+.hi svg{width:18px;height:18px}
+.b{display:flex;align-items:center;gap:10px;background:#f6f5ff!important;color:#2a1466!important;border:1px solid #ecebf7;animation:rise .45s both cubic-bezier(.2,1.2,.4,1);transition:transform .15s, box-shadow .15s}
+.b:active{transform:scale(.96)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.b{font-size:15px!important;padding:12px 10px!important;gap:9px!important}
+.bi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 4px 10px #0000001f}
+.bi svg{width:22px;height:22px}
+.bl{line-height:1.25}
+.t1{background:linear-gradient(135deg,#6d5dfc,#a15cf0)} .t2{background:linear-gradient(135deg,#ec6fb3,#f59bc8)}
+.t3{background:linear-gradient(135deg,#12a26b,#3fd19a)} .t4{background:linear-gradient(135deg,#f08c1a,#ffc15c)}
+.t5{background:linear-gradient(135deg,#2a7cf0,#5fb2ff)} .t6{background:linear-gradient(135deg,#e5484d,#ff8a7a)}
+.t7{background:linear-gradient(135deg,#0f9fb0,#4fd6d8)}
+.dot.on{animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #12b76a66}70%{box-shadow:0 0 0 12px #12b76a00}100%{box-shadow:0 0 0 0 #12b76a00}}
+.card{animation:rise .5s both}
+.sheet{animation:up .25s cubic-bezier(.2,1.2,.4,1)}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
 <div class="wrap">
   <div class="top">
-    <div class="logo">🔔</div>
+    <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div>
     <div><h1>สั่งเสียงประกาศ</h1><div class="sub">โรงเรียนบ้านท่าสี · เสียงออกลำโพงที่โรงเรียน</div></div>
     <button class="out hide" id="btnOut">ออก</button>
   </div>
 
   <!-- เข้าสู่ระบบ -->
   <div class="card login" id="loginCard">
-    <h2>🔒 ใส่รหัสผ่าน</h2>
+    <h2><span class="hi t1">LOCK</span>ใส่รหัสผ่าน</h2>
     <input id="pass" type="password" placeholder="รหัสผ่าน" autocomplete="current-password">
     <div class="err" id="loginErr"></div>
     <button class="recbtn" id="btnLogin">เข้าใช้งาน</button>
@@ -75,22 +101,22 @@ audio{width:100%}
     <button class="startb hide" id="btnStartSys">▶ กดเริ่มระบบที่คอมโรงเรียน</button>
 
     <div class="card">
-      <h2>🎵 เล่นเพลง (ไม่มีเสียงบอกเวลา)</h2>
+      <h2><span class="hi t3">MUSIC</span>เล่นเพลง <small>ไม่มีเสียงบอกเวลา</small></h2>
       <div class="grid" id="musicGrid"></div>
     </div>
 
     <div class="card">
-      <h2>📣 ประกาศด่วน</h2>
+      <h2><span class="hi t1">MEGA</span>ประกาศด่วน <small>พูด 2 รอบ</small></h2>
       <div class="grid" id="quickGrid"></div>
     </div>
 
     <div class="card">
-      <h2>📢 ประกาศอื่นๆ</h2>
+      <h2><span class="hi t4">SPARK</span>ประกาศอื่นๆ <small>พูด 2 รอบ</small></h2>
       <div class="grid" id="extraGrid"></div>
     </div>
 
     <div class="card rec">
-      <h2>🎙 อัดเสียงตัวเองแล้วประกาศ</h2>
+      <h2><span class="hi t2">MIC</span>อัดเสียงตัวเองแล้วประกาศ</h2>
       <div class="timer" id="recTime">0:00</div>
       <button class="recbtn" id="btnRec">● เริ่มอัดเสียง</button>
       <div id="recDone" class="hide rec">
@@ -120,35 +146,69 @@ const LS = "school-remote-phone-v1";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+const ICONS = {
+  users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/>',
+  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  family:'<circle cx="7" cy="6" r="3"/><circle cx="17" cy="6" r="3"/><circle cx="12" cy="13" r="2"/><path d="M2 21v-3a5 5 0 0 1 5-5h1"/><path d="M22 21v-3a5 5 0 0 0-5-5h-1"/><path d="M9 21v-1a3 3 0 0 1 6 0v1"/>',
+  speaker:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+  megaphone:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+  ball:'<circle cx="12" cy="12" r="10"/><path d="M12 2a15 15 0 0 1 4 10"/><path d="M2.5 9.5A15 15 0 0 1 16 12"/><path d="M5 19a15 15 0 0 0 7-7"/><path d="M12 12a15 15 0 0 0 9 4"/>',
+  smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
+  school:'<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>',
+  sparkles:'<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M3 5h4"/>',
+  soccer:'<circle cx="12" cy="12" r="10"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/><path d="M12 7V2.5"/><path d="m16 10 4.5-1.5"/><path d="m14.5 14.5 2.5 4"/><path d="m9.5 14.5-2.5 4"/><path d="M8 10 3.5 8.5"/>',
+  zap:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  utensils:'<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  guest:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
+  pulse:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  office:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  door:'<path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.56v16.88a.5.5 0 0 1-.6.49l-6-1.2a.5.5 0 0 1-.4-.49V5.31a.5.5 0 0 1 .4-.49l6-1.2a.5.5 0 0 1 .6.49Z"/>',
+  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  broom:'<path d="m13 11 9-9"/><path d="M14.6 12.6c.8.8.9 2.1.2 3L10 22l-8-8 6.4-4.8c.9-.7 2.2-.6 3 .2Z"/><path d="m6.8 10.4 6.8 6.8"/><path d="m5 17 1.4-1.4"/>',
+  hourglass:'<path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22"/><path d="M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/>',
+  book:'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  tooth:'<path d="M12 5.5c-1.5-1.5-4-2.5-6-1.5S3 7.5 3.5 10c.4 2 1 3 1.5 5 .5 2.5 1 6 2.5 6s1.5-4 2.5-5.5c.6-.8 1.4-.8 2 0 1 1.5 1 5.5 2.5 5.5s2-3.5 2.5-6c.5-2 1.1-3 1.5-5 .5-2.5-.5-5-2.5-6s-4.5 0-6 1.5z"/>',
+  pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/>',
+  home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  play:'<path d="m6 3 14 9-14 9V3z"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
+  mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+  lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+};
+function ico(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.bell) + '</svg>'; }
+
 const MUSIC = [
-  { key:"fives",     icon:"🧹", label:"เพลง 5ส" },
-  { key:"assembly",  icon:"🚩", label:"เพลงเข้าแถว" },
-  { key:"brushing",  icon:"🪥", label:"เพลงแปรงฟัน" },
-  { key:"dismissal", icon:"🏠", label:"เสียงออดเลิกเรียน" },
+  { key:"fives", ic:"broom", tone:"t3",     icon:"🧹", label:"เพลง 5ส" },
+  { key:"assembly", ic:"flag", tone:"t1",  icon:"🚩", label:"เพลงเข้าแถว" },
+  { key:"brushing", ic:"tooth", tone:"t5",  icon:"🪥", label:"เพลงแปรงฟัน" },
+  { key:"dismissal", ic:"home", tone:"t4", icon:"🏠", label:"เสียงออดเลิกเรียน" },
 ];
 const QUICK = [
-  { key:"a1", icon:"👩‍🏫", label:"ประชุมครู",      text:"เรียนคุณครูโรงเรียนบ้านท่าสีทุกท่านค่ะ ขอเชิญเข้าร่วมประชุมที่ห้องประชุม ณ เวลานี้ด้วยค่ะ ขอบคุณค่ะ" },
-  { key:"b2", icon:"🚩",  label:"รวมแถวเสาธง",    text:"ขอให้นักเรียนทุกคนไปรวมกันที่หน้าเสาธงค่ะ" },
-  { key:"c3", icon:"🏆",  label:"นักเรียนแข่งขัน", text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมการแข่งขัน ไปรวมกันที่จุดนัดหมาย ในเวลานี้ด้วยค่ะ" },
-  { key:"e5", icon:"👪",  label:"ประชุมผู้ปกครอง", text:"ขอเรียนเชิญผู้ปกครองนักเรียนทุกท่าน เข้าร่วมประชุมที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
-  { key:"d4", icon:"🔊",  label:"ทดสอบระบบเสียง", text:"ทดสอบระบบเสียงประกาศ โรงเรียนบ้านท่าสี ค่ะ หากได้ยินเสียงนี้ชัดเจน แสดงว่าระบบทำงานปกติ ขอบคุณค่ะ" },
+  { key:"a1", ic:"users", tone:"t1", icon:"👩‍🏫", label:"ประชุมครู",      text:"เรียนคุณครูโรงเรียนบ้านท่าสีทุกท่านค่ะ ขอเชิญเข้าร่วมประชุมที่ห้องประชุม ณ เวลานี้ด้วยค่ะ ขอบคุณค่ะ" },
+  { key:"b2", ic:"flag", tone:"t3", icon:"🚩",  label:"รวมแถวเสาธง",    text:"ขอให้นักเรียนทุกคนไปรวมกันที่หน้าเสาธงค่ะ" },
+  { key:"c3", ic:"trophy", tone:"t4", icon:"🏆",  label:"นักเรียนแข่งขัน", text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมการแข่งขัน ไปรวมกันที่จุดนัดหมาย ในเวลานี้ด้วยค่ะ" },
+  { key:"e5", ic:"family", tone:"t2", icon:"👪",  label:"ประชุมผู้ปกครอง", text:"ขอเรียนเชิญผู้ปกครองนักเรียนทุกท่าน เข้าร่วมประชุมที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
+  { key:"d4", ic:"speaker", tone:"t5", icon:"🔊",  label:"ทดสอบระบบเสียง", text:"ทดสอบระบบเสียงประกาศ โรงเรียนบ้านท่าสี ค่ะ หากได้ยินเสียงนี้ชัดเจน แสดงว่าระบบทำงานปกติ ขอบคุณค่ะ" },
 ];
 
 const EXTRA = [
-  { key:"N01", icon:"🏐", label:"รวมแถวสนามวอลเลย์บอล", text:"ขอให้นักเรียนทุกคนมารวมแถวที่สนามวอลเลย์บอลข้างโรงอาหาร ในเวลานี้ด้วยค่ะ" },
-  { key:"N04", icon:"🧸", label:"รวมนักเรียนอนุบาล",      text:"ขอให้นักเรียนชั้นอนุบาล มารวมกันที่หน้าห้องเรียนอนุบาลค่ะ" },
-  { key:"N05", icon:"🚩", label:"รวมแถว ป.1–3",          text:"ขอให้นักเรียนชั้นประถมศึกษาปีที่ 1 ถึง 3 มารวมแถวที่หน้าเสาธงค่ะ" },
-  { key:"N06", icon:"🚩", label:"รวมแถว ป.4–6",          text:"ขอให้นักเรียนชั้นประถมศึกษาปีที่ 4 ถึง 6 มารวมแถวที่หน้าเสาธงค่ะ" },
-  { key:"N11", icon:"🏫", label:"กลับเข้าห้องเรียน",       text:"ขอให้นักเรียนทุกคนกลับเข้าห้องเรียนในเวลานี้ด้วยค่ะ" },
-  { key:"N15", icon:"🗑", label:"เก็บขยะรอบโรงเรียน",     text:"ขอให้นักเรียนช่วยกันเก็บขยะรอบบริเวณโรงเรียนให้สะอาดด้วยค่ะ" },
-  { key:"N20", icon:"🎪", label:"รวมที่ลานกิจกรรม",       text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมกิจกรรม ไปรวมกันที่ลานกิจกรรม ในเวลานี้ด้วยค่ะ" },
-  { key:"N21", icon:"⚽", label:"นักกีฬารวมที่สนาม",      text:"ขอให้นักเรียนที่ซ้อมกีฬา ไปรวมกันที่สนาม ในเวลานี้ด้วยค่ะ" },
-  { key:"N23", icon:"👩‍🏫", label:"เชิญครูประชุม",         text:"ขอเชิญคุณครูทุกท่าน เข้าประชุมที่ห้องประชุม ณ เวลานี้ด้วยค่ะ" },
-  { key:"N24", icon:"⚡", label:"ประชุมครูด่วน",          text:"ขอเชิญคุณครูทุกท่าน ประชุมด่วนที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
-  { key:"N30", icon:"📢", label:"รวมแถวฟังข่าวสาร",       text:"ขอให้นักเรียนทุกคนมารวมแถวที่หน้าเสาธง เพื่อรับฟังการแจ้งข่าวสารค่ะ" },
-  { key:"N31", icon:"🍽", label:"รวมที่โรงอาหาร",         text:"ขอให้นักเรียนทุกคนมารวมกันที่โรงอาหาร เพื่อรับฟังการแจ้งข่าวสารค่ะ" },
-  { key:"N32", icon:"👪", label:"เชิญผู้ปกครองประชุม",     text:"ขอเชิญผู้ปกครองทุกท่าน เข้าร่วมประชุมที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
-  { key:"N33", icon:"🤝", label:"มีแขกมาเยี่ยม",           text:"ขณะนี้มีแขกมาเยี่ยมโรงเรียน ขอให้นักเรียนทุกคนอยู่ในความสงบ และแสดงความเคารพอย่างสุภาพนะคะ" },
+  { key:"N01", ic:"ball", tone:"t5", icon:"🏐", label:"รวมแถวสนามวอลเลย์บอล", text:"ขอให้นักเรียนทุกคนมารวมแถวที่สนามวอลเลย์บอลข้างโรงอาหาร ในเวลานี้ด้วยค่ะ" },
+  { key:"N04", ic:"smile", tone:"t2", icon:"🧸", label:"รวมนักเรียนอนุบาล",      text:"ขอให้นักเรียนชั้นอนุบาล มารวมกันที่หน้าห้องเรียนอนุบาลค่ะ" },
+  { key:"N05", ic:"flag", tone:"t3", icon:"🚩", label:"รวมแถว ป.1–3",          text:"ขอให้นักเรียนชั้นประถมศึกษาปีที่ 1 ถึง 3 มารวมแถวที่หน้าเสาธงค่ะ" },
+  { key:"N06", ic:"flag", tone:"t7", icon:"🚩", label:"รวมแถว ป.4–6",          text:"ขอให้นักเรียนชั้นประถมศึกษาปีที่ 4 ถึง 6 มารวมแถวที่หน้าเสาธงค่ะ" },
+  { key:"N11", ic:"school", tone:"t1", icon:"🏫", label:"กลับเข้าห้องเรียน",       text:"ขอให้นักเรียนทุกคนกลับเข้าห้องเรียนในเวลานี้ด้วยค่ะ" },
+  { key:"N15", ic:"trash", tone:"t3", icon:"🗑", label:"เก็บขยะรอบโรงเรียน",     text:"ขอให้นักเรียนช่วยกันเก็บขยะรอบบริเวณโรงเรียนให้สะอาดด้วยค่ะ" },
+  { key:"N20", ic:"sparkles", tone:"t4", icon:"🎪", label:"รวมที่ลานกิจกรรม",       text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมกิจกรรม ไปรวมกันที่ลานกิจกรรม ในเวลานี้ด้วยค่ะ" },
+  { key:"N21", ic:"soccer", tone:"t3", icon:"⚽", label:"นักกีฬารวมที่สนาม",      text:"ขอให้นักเรียนที่ซ้อมกีฬา ไปรวมกันที่สนาม ในเวลานี้ด้วยค่ะ" },
+  { key:"N24", ic:"zap", tone:"t6", icon:"⚡", label:"ประชุมครูด่วน",          text:"ขอเชิญคุณครูทุกท่าน ประชุมด่วนที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
+  { key:"N31", ic:"utensils", tone:"t4", icon:"🍽", label:"รวมที่โรงอาหาร",         text:"ขอให้นักเรียนทุกคนมารวมกันที่โรงอาหาร เพื่อรับฟังการแจ้งข่าวสารค่ะ" },
+  { key:"N33", ic:"guest", tone:"t1", icon:"🤝", label:"มีแขกมาเยี่ยม",           text:"ขณะนี้มีแขกมาเยี่ยมโรงเรียน ขอให้นักเรียนทุกคนอยู่ในความสงบ และแสดงความเคารพอย่างสุภาพนะคะ" },
+  { key:"N34", ic:"pulse", tone:"t2", icon:"🤸", label:"แอโรบิก รวมที่สนามฟุตบอล", text:"ขอให้นักกีฬาแอโรบิก ไปรวมกันที่สนามฟุตบอล ในเวลานี้ด้วยค่ะ" },
+  { key:"N35", ic:"office", tone:"t5", icon:"🏢", label:"แอโรบิก พบครูห้องธุรการ", text:"ขอให้นักกีฬาแอโรบิก มาพบคุณครูที่ห้องธุรการ ในเวลานี้ด้วยค่ะ" },
+  { key:"N36", ic:"door", tone:"t7", icon:"🚪", label:"แอโรบิก พบครูห้อง ป.6", text:"ขอให้นักกีฬาแอโรบิก มาพบคุณครูที่ห้องประถมศึกษาปีที่ 6 ในเวลานี้ด้วยค่ะ" },
 ];
 let st = {}; try{ st = JSON.parse(localStorage.getItem(LS) || "{}"); }catch(e){}
 const save = () => { try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} };
@@ -232,7 +292,7 @@ async function send(cmd, label){
   }catch(e){ toast("✕ " + e.message, "bad", 6000); }
   pollStatus(); return false;
 }
-function makeBtn(o, cls, onclick){ const b = document.createElement("button"); b.className = "b " + cls; b.innerHTML = '<span class="i">' + o.icon + '</span>' + o.label; b.onclick = onclick; return b; }
+function makeBtn(o, cls, onclick){ const b = document.createElement("button"); b.className = "b " + cls; b.innerHTML = '<span class="bi ' + (o.tone||"t1") + '">' + ico(o.ic) + '</span><span class="bl"></span>'; b.querySelector(".bl").textContent = o.label; b.onclick = onclick; return b; }
 MUSIC.forEach(m => $("musicGrid").appendChild(makeBtn(m, "m", async () => {
   if (await confirmBox("เล่น " + m.label + " ?", "เพลงที่กำลังเล่นอยู่จะหยุด แล้วเล่นเพลงนี้ที่ลำโพงโรงเรียนทันที")) send({ type:"music", key:m.key }, m.label);
 })));
@@ -289,6 +349,8 @@ $("btnSendRec").onclick = async () => {
   if (await send({ type:"rec", audio:dataUrl }, "เสียงที่อัด")) $("btnAgain").click();
 };
 
+document.querySelectorAll(".hi").forEach(h => { const m = {MUSIC:"music",MEGA:"megaphone",SPARK:"sparkles",MIC:"mic",LOCK:"lock"}[h.textContent]; h.innerHTML = ico(m); });
+document.querySelectorAll(".grid .b").forEach((b, i) => b.style.animationDelay = (i % 12) * 40 + "ms");
 /* ---------- เริ่มต้น ---------- */
 if (!C.apiKey || /ใส่/.test(C.apiKey)){ $("loginErr").textContent = "ยังไม่ได้ตั้งค่า config.js"; }
 else if (st.refresh) showApp();
