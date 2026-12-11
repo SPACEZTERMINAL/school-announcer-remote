@@ -25,6 +25,8 @@ h1{font-family:"Mitr";font-weight:600;font-size:20px;margin:0;line-height:1.2}
 .b{border:0;border-radius:16px;padding:14px 10px;font:inherit;font-weight:800;font-size:16px;background:#f2f0ff;color:#2a1466;text-align:left;line-height:1.25;min-height:64px}
 .b .i{font-size:24px;display:block;margin-bottom:2px}
 .b.m{background:#e9f7ff;color:#0b4a6f}.b:active{transform:scale(.97)}
+.startb{width:100%;border:0;border-radius:18px;padding:15px;font:inherit;font-weight:800;font-size:18px;background:#12b76a;color:#fff;box-shadow:0 5px 0 #0a7d49;margin:-2px 0 12px}
+.st2 b{color:#0a7d49}
 .stop{width:100%;border:0;border-radius:18px;padding:16px;font:inherit;font-weight:800;font-size:19px;background:#e11d2e;color:#fff;box-shadow:0 5px 0 #a3121f}
 .stop:active{transform:translateY(3px);box-shadow:0 2px 0 #a3121f}
 .rec{display:flex;flex-direction:column;gap:10px;align-items:stretch}
@@ -70,6 +72,7 @@ audio{width:100%}
       <div class="dot" id="dot"></div>
       <div><div class="st1" id="st1">กำลังตรวจสอบ…</div><div class="st2" id="st2"></div></div>
     </div>
+    <button class="startb hide" id="btnStartSys">▶ กดเริ่มระบบที่คอมโรงเรียน</button>
 
     <div class="card">
       <h2>🎵 เล่นเพลง (ไม่มีเสียงบอกเวลา)</h2>
@@ -79,6 +82,11 @@ audio{width:100%}
     <div class="card">
       <h2>📣 ประกาศด่วน</h2>
       <div class="grid" id="quickGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2>📢 ประกาศอื่นๆ</h2>
+      <div class="grid" id="extraGrid"></div>
     </div>
 
     <div class="card rec">
@@ -126,6 +134,22 @@ const QUICK = [
   { key:"d4", icon:"🔊",  label:"ทดสอบระบบเสียง", text:"ทดสอบระบบเสียงประกาศ โรงเรียนบ้านท่าสี ค่ะ หากได้ยินเสียงนี้ชัดเจน แสดงว่าระบบทำงานปกติ ขอบคุณค่ะ" },
 ];
 
+const EXTRA = [
+  { key:"N01", icon:"🏐", label:"รวมแถวสนามวอลเลย์บอล", text:"ขอให้นักเรียนทุกคนมารวมแถวที่สนามวอลเลย์บอลข้างโรงอาหาร ในเวลานี้ด้วยค่ะ" },
+  { key:"N04", icon:"🧸", label:"รวมนักเรียนอนุบาล",      text:"ขอให้นักเรียนชั้นอนุบาล มารวมกันที่หน้าห้องเรียนอนุบาลค่ะ" },
+  { key:"N05", icon:"🚩", label:"รวมแถว ป.1–3",          text:"ขอให้นักเรียนชั้นประถมศึกษาปีที่ 1 ถึง 3 มารวมแถวที่หน้าเสาธงค่ะ" },
+  { key:"N06", icon:"🚩", label:"รวมแถว ป.4–6",          text:"ขอให้นักเรียนชั้นประถมศึกษาปีที่ 4 ถึง 6 มารวมแถวที่หน้าเสาธงค่ะ" },
+  { key:"N11", icon:"🏫", label:"กลับเข้าห้องเรียน",       text:"ขอให้นักเรียนทุกคนกลับเข้าห้องเรียนในเวลานี้ด้วยค่ะ" },
+  { key:"N15", icon:"🗑", label:"เก็บขยะรอบโรงเรียน",     text:"ขอให้นักเรียนช่วยกันเก็บขยะรอบบริเวณโรงเรียนให้สะอาดด้วยค่ะ" },
+  { key:"N20", icon:"🎪", label:"รวมที่ลานกิจกรรม",       text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมกิจกรรม ไปรวมกันที่ลานกิจกรรม ในเวลานี้ด้วยค่ะ" },
+  { key:"N21", icon:"⚽", label:"นักกีฬารวมที่สนาม",      text:"ขอให้นักเรียนที่ซ้อมกีฬา ไปรวมกันที่สนาม ในเวลานี้ด้วยค่ะ" },
+  { key:"N23", icon:"👩‍🏫", label:"เชิญครูประชุม",         text:"ขอเชิญคุณครูทุกท่าน เข้าประชุมที่ห้องประชุม ณ เวลานี้ด้วยค่ะ" },
+  { key:"N24", icon:"⚡", label:"ประชุมครูด่วน",          text:"ขอเชิญคุณครูทุกท่าน ประชุมด่วนที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
+  { key:"N30", icon:"📢", label:"รวมแถวฟังข่าวสาร",       text:"ขอให้นักเรียนทุกคนมารวมแถวที่หน้าเสาธง เพื่อรับฟังการแจ้งข่าวสารค่ะ" },
+  { key:"N31", icon:"🍽", label:"รวมที่โรงอาหาร",         text:"ขอให้นักเรียนทุกคนมารวมกันที่โรงอาหาร เพื่อรับฟังการแจ้งข่าวสารค่ะ" },
+  { key:"N32", icon:"👪", label:"เชิญผู้ปกครองประชุม",     text:"ขอเชิญผู้ปกครองทุกท่าน เข้าร่วมประชุมที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
+  { key:"N33", icon:"🤝", label:"มีแขกมาเยี่ยม",           text:"ขณะนี้มีแขกมาเยี่ยมโรงเรียน ขอให้นักเรียนทุกคนอยู่ในความสงบ และแสดงความเคารพอย่างสุภาพนะคะ" },
+];
 let st = {}; try{ st = JSON.parse(localStorage.getItem(LS) || "{}"); }catch(e){}
 const save = () => { try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} };
 let token = null, tokenAt = 0;
@@ -172,11 +196,15 @@ async function pollStatus(){
     const r = await fetch(DB + "/status.json?auth=" + t);
     if (r.status === 401){ $("st1").textContent = "สิทธิ์ไม่ถูกต้อง"; return; }
     const s = await r.json(); lastStatus = s;
-    const online = s && s.at && Math.abs(Date.now() - s.at) < 75000;
+    const disabled = s && s.enabled === false;
+    const online = !disabled && s && s.at && Math.abs(Date.now() - s.at) < 75000;
     $("dot").className = "dot " + (online ? "on" : "off");
-    $("st1").textContent = online ? "คอมโรงเรียนออนไลน์อยู่" : "คอมโรงเรียนไม่ได้เชื่อมต่อ";
-    $("st2").textContent = !online ? (s && s.at ? "ติดต่อล่าสุด " + new Date(s.at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}) + " น." : "ยังไม่เคยเชื่อมต่อ")
-      : (!s.running ? "⚠ ยังไม่ได้กด “เริ่มระบบ” ที่คอม" : s.playing ? "🔊 กำลังเล่น: " + s.playing : "พร้อมรับคำสั่ง");
+    $("st1").textContent = disabled ? "คอมโรงเรียนปิดรับคำสั่งจากมือถือ" : online ? "คอมโรงเรียนออนไลน์อยู่" : "คอมโรงเรียนไม่ได้เชื่อมต่อ";
+    if (disabled) $("st2").textContent = "ต้องเปิดสวิตช์ที่คอมโรงเรียนก่อน";
+    else if (!online) $("st2").textContent = s && s.at ? "ติดต่อล่าสุด " + new Date(s.at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}) + " น." : "ยังไม่เคยเชื่อมต่อ";
+    else $("st2").innerHTML = (s.running ? "✓ ระบบกำลังทำงาน" : "⚠ ยังไม่ได้เริ่มระบบ") + "<br>" +
+      (s.playing ? "<b>🔊 กำลังเล่น: " + s.playing.replace(/[<>&]/g, "") + "</b>" : "🔇 ตอนนี้ไม่มีเสียงเล่นอยู่");
+    $("btnStartSys").classList.toggle("hide", !(online && !s.running));
   }catch(e){ $("dot").className = "dot off"; $("st1").textContent = "มือถือไม่มีอินเทอร์เน็ต"; $("st2").textContent = ""; }
 }
 setInterval(() => { if (st.refresh && !document.hidden) pollStatus(); }, 8000);
@@ -184,6 +212,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && st
 
 /* ---------- ส่งคำสั่ง ---------- */
 async function send(cmd, label){
+  if (lastStatus && lastStatus.enabled === false){ toast("✕ คอมโรงเรียนปิดรับคำสั่งจากมือถืออยู่", "bad", 5000); return false; }
   const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
   toast("กำลังส่ง: " + label + " …", "", 0);
   try{
@@ -210,10 +239,16 @@ MUSIC.forEach(m => $("musicGrid").appendChild(makeBtn(m, "m", async () => {
 QUICK.forEach(q => $("quickGrid").appendChild(makeBtn(q, "", async () => {
   if (await confirmBox("ประกาศ " + q.label + " ?", "“" + q.text + "”")) send({ type:"quick", key:q.key }, q.label);
 })));
+EXTRA.forEach(q => $("extraGrid").appendChild(makeBtn(q, "", async () => {
+  if (await confirmBox("ประกาศ " + q.label + " ?", "“" + q.text + "”")) send({ type:"quick", key:q.key }, q.label);
+})));
+$("btnStartSys").onclick = async () => {
+  if (await confirmBox("เริ่มระบบที่คอมโรงเรียน?", "ตารางเวลาประจำวันจะเริ่มทำงาน เหมือนกดปุ่ม “เริ่มระบบ” ที่คอม")) send({ type:"start" }, "เริ่มระบบ");
+};
 $("btnStop").onclick = () => send({ type:"stop" }, "หยุดเสียงทั้งหมด");
 
 /* ---------- อัดเสียง ---------- */
-let rec = null, chunks = [], recBlob = null, recTimer = null, recStart = 0, stream = null;
+let actx = null, rec = null, chunks = [], recBlob = null, recTimer = null, recStart = 0, stream = null;
 const MAX = 60;
 function pickMime(){ for (const m of ["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"]) if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m; return ""; }
 function fmt(s){ return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0"); }
@@ -221,7 +256,17 @@ async function startRec(){
   try{ stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } }); }
   catch(e){ toast("✕ ใช้ไมโครโฟนไม่ได้ กรุณากดอนุญาตไมโครโฟน", "bad", 6000); return; }
   const mime = pickMime(); chunks = [];
-  rec = new MediaRecorder(stream, mime ? { mimeType:mime, audioBitsPerSecond:40000 } : { audioBitsPerSecond:40000 });
+  let recStream = stream;
+  try{                                                   // ทำเสียงอัดให้ดังขึ้นและสม่ำเสมอ ใกล้เคียงเสียงเพลง
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") await actx.resume();
+    const src = actx.createMediaStreamSource(stream), comp = actx.createDynamicsCompressor(), g = actx.createGain(), dest = actx.createMediaStreamDestination();
+    comp.threshold.value = -30; comp.knee.value = 10; comp.ratio.value = 4; comp.attack.value = 0.005; comp.release.value = 0.2;
+    g.gain.value = 2.6;
+    const lim = actx.createDynamicsCompressor(); lim.threshold.value = -2; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.1;
+    src.connect(comp); comp.connect(g); g.connect(lim); lim.connect(dest); recStream = dest.stream;
+  }catch(e){ recStream = stream; }
+  rec = new MediaRecorder(recStream, mime ? { mimeType:mime, audioBitsPerSecond:40000 } : { audioBitsPerSecond:40000 });
   rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
   rec.onstop = () => {
     stream.getTracks().forEach(t => t.stop());
