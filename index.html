@@ -87,6 +87,15 @@ audio{width:100%}
 .ab.play small{color:#ffffffd9}
 .ab:active,.astop:active{transform:scale(.95)}
 .astop{width:100%;margin-top:8px;border:0;border-radius:14px;padding:11px;font:800 15px "Sarabun";color:#e5484d;background:#fdeceb}
+
+.ii{display:inline-grid;place-items:center;vertical-align:-3px;margin-right:5px}.ii svg{width:1.1em;height:1.1em}
+.ab .ii{margin:0}.ab .ii svg{width:22px;height:22px}
+.startb,.stop,.astop,.recbtn,.g{display:flex;align-items:center;justify-content:center;gap:4px}
+.toast{display:flex;align-items:center;gap:6px}
+#aeroModal .sheet{max-width:440px;animation:up .25s cubic-bezier(.2,1.2,.4,1)}
+.aclose{margin-left:auto;border:0;background:#f2f0ff;color:#2a1466;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.aclose .ii{margin:0}
+#musicGrid .b:nth-child(5){grid-column:1/-1;background:linear-gradient(135deg,#fde7f3,#efe6ff)!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -111,25 +120,11 @@ audio{width:100%}
       <div class="dot" id="dot"></div>
       <div><div class="st1" id="st1">กำลังตรวจสอบ…</div><div class="st2" id="st2"></div></div>
     </div>
-    <button class="startb hide" id="btnStartSys">▶ กดเริ่มระบบที่คอมโรงเรียน</button>
+    <button class="startb hide" id="btnStartSys"><span class="ii" data-ic="play"></span>กดเริ่มระบบที่คอมโรงเรียน</button>
 
     <div class="card">
       <h2><span class="hi t3">MUSIC</span>เล่นเพลง <small>ไม่มีเสียงบอกเวลา</small></h2>
       <div class="grid" id="musicGrid"></div>
-    </div>
-
-    <div class="card aero">
-      <h2><span class="hi t2">PULSE</span>เพลงแอโรบิก <small>รอบเขต 69</small></h2>
-      <div class="aerobar"><span id="aCur">0:00</span><div class="track"><div class="fill" id="aFill"></div></div><span id="aDur">7:07</span></div>
-      <div class="astate" id="aState">ยังไม่ได้เล่น</div>
-      <div class="actl">
-        <button class="ab" data-a="back10">⏪<small>10 วิ</small></button>
-        <button class="ab" data-a="back5">◀<small>5 วิ</small></button>
-        <button class="ab play" data-a="toggle" id="aPlay">▶<small>เล่น</small></button>
-        <button class="ab" data-a="fwd5">▶<small>5 วิ</small></button>
-        <button class="ab" data-a="fwd10">⏩<small>10 วิ</small></button>
-      </div>
-      <button class="astop" data-a="stop">■ หยุดและกลับไปต้นเพลง</button>
     </div>
 
     <div class="card">
@@ -145,18 +140,33 @@ audio{width:100%}
     <div class="card rec">
       <h2><span class="hi t2">MIC</span>อัดเสียงตัวเองแล้วประกาศ</h2>
       <div class="timer" id="recTime">0:00</div>
-      <button class="recbtn" id="btnRec">● เริ่มอัดเสียง</button>
+      <button class="recbtn" id="btnRec"><span class="ii" data-ic="dot"></span>เริ่มอัดเสียง</button>
       <div id="recDone" class="hide rec">
         <audio id="preview" controls></audio>
-        <div class="row2"><button class="g" id="btnAgain">↺ อัดใหม่</button><button class="g ok" id="btnSendRec">ส่งไปประกาศ</button></div>
+        <div class="row2"><button class="g" id="btnAgain"><span class="ii" data-ic="redo"></span>อัดใหม่</button><button class="g ok" id="btnSendRec"><span class="ii" data-ic="send"></span>ส่งไปประกาศ</button></div>
       </div>
       <div class="hint">อัดได้นานสุด 1 นาที · กดฟังเสียงตัวเองก่อนส่ง</div>
     </div>
 
-    <button class="stop" id="btnStop">■ หยุดเสียงทั้งหมด</button>
+    <button class="stop" id="btnStop"><span class="ii" data-ic="stop"></span>หยุดเสียงทั้งหมด</button>
   </div>
 </div>
 
+<div class="modal hide" id="aeroModal">
+    <div class="sheet card aero" style="text-align:left">
+      <h2><span class="hi t2">PULSE</span>เพลงแอโรบิก <small>รอบเขต 69</small><button class="aclose" id="aClose"><span class="ii" data-ic="x"></span></button></h2>
+      <div class="aerobar"><span id="aCur">0:00</span><div class="track"><div class="fill" id="aFill"></div></div><span id="aDur">7:07</span></div>
+      <div class="astate" id="aState">ยังไม่ได้เล่น</div>
+      <div class="actl">
+        <button class="ab" data-a="back10"><span class="ii" data-ic="rewind"></span><small>10 วิ</small></button>
+        <button class="ab" data-a="back5"><span class="ii" data-ic="back"></span><small>5 วิ</small></button>
+        <button class="ab play" data-a="toggle" id="aPlay"><span class="ii" data-ic="play"></span><small>เล่น</small></button>
+        <button class="ab" data-a="fwd5"><span class="ii" data-ic="fwd"></span><small>5 วิ</small></button>
+        <button class="ab" data-a="fwd10"><span class="ii" data-ic="ffwd"></span><small>10 วิ</small></button>
+      </div>
+      <button class="astop" data-a="stop"><span class="ii" data-ic="stop"></span>หยุดและกลับไปต้นเพลง</button>
+    </div>
+</div>
 <div class="modal hide" id="modal"><div class="sheet">
   <div class="q" id="mQ"></div><div class="d" id="mD"></div>
   <div class="row2"><button class="g" id="mNo">ยกเลิก</button><button class="g ok" id="mYes">ยืนยัน เล่นเลย</button></div>
@@ -201,17 +211,31 @@ const ICONS = {
   home:'<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
   music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   play:'<path d="m6 3 14 9-14 9V3z"/>',
+  pause:'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
+  rewind:'<path d="m11 19-9-7 9-7v14z"/><path d="m22 19-9-7 9-7v14z"/>',
+  ffwd:'<path d="m13 19 9-7-9-7v14z"/><path d="m2 19 9-7-9-7v14z"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
+  fwd:'<path d="m9 18 6-6-6-6"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+  mute:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/>',
+  redo:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  dot:'<circle cx="12" cy="12" r="6" fill="currentColor"/>',
+  send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
   stop:'<rect x="5" y="5" width="14" height="14" rx="2"/>',
   mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
   lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 };
 function ico(name){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || ICONS.bell) + '</svg>'; }
 
+function II(n){ return '<span class="ii">' + ico(n) + "</span>"; }
 const MUSIC = [
   { key:"fives", ic:"broom", tone:"t3",     icon:"🧹", label:"เพลง 5ส" },
   { key:"assembly", ic:"flag", tone:"t1",  icon:"🚩", label:"เพลงเข้าแถว" },
   { key:"brushing", ic:"tooth", tone:"t5",  icon:"🪥", label:"เพลงแปรงฟัน" },
   { key:"dismissal", ic:"home", tone:"t4", icon:"🏠", label:"เสียงออดเลิกเรียน" },
+  { key:"aero", ic:"pulse", tone:"t2", icon:"", label:"เพลงแอโรบิก · รอบเขต 69" },
 ];
 const QUICK = [
   { key:"a1", ic:"users", tone:"t1", icon:"👩‍🏫", label:"ประชุมครู",      text:"เรียนคุณครูโรงเรียนบ้านท่าสีทุกท่านค่ะ ขอเชิญเข้าร่วมประชุมที่ห้องประชุม ณ เวลานี้ด้วยค่ะ ขอบคุณค่ะ" },
@@ -219,6 +243,8 @@ const QUICK = [
   { key:"c3", ic:"trophy", tone:"t4", icon:"🏆",  label:"นักเรียนแข่งขัน", text:"ขอเรียนเชิญนักเรียนที่เข้าร่วมการแข่งขัน ไปรวมกันที่จุดนัดหมาย ในเวลานี้ด้วยค่ะ" },
   { key:"e5", ic:"family", tone:"t2", icon:"👪",  label:"ประชุมผู้ปกครอง", text:"ขอเรียนเชิญผู้ปกครองนักเรียนทุกท่าน เข้าร่วมประชุมที่ห้องประชุม ในเวลานี้ด้วยค่ะ" },
   { key:"d4", ic:"speaker", tone:"t5", icon:"🔊",  label:"ทดสอบระบบเสียง", text:"ทดสอบระบบเสียงประกาศ โรงเรียนบ้านท่าสี ค่ะ หากได้ยินเสียงนี้ชัดเจน แสดงว่าระบบทำงานปกติ ขอบคุณค่ะ" },
+  { key:"T1", ic:"mic", tone:"t7", icon:"", label:"เริ่มทดสอบเสียง", text:"ขณะนี้เป็นการทดสอบระบบเสียงค่ะ เสียงที่ได้ยินต่อจากนี้ เป็นเพียงการทดสอบ ไม่ใช่การประกาศจริง ขออภัยในความไม่สะดวกค่ะ" },
+  { key:"T4", ic:"check", tone:"t3", icon:"", label:"จบการทดสอบ", text:"การทดสอบระบบเสียงเสร็จสิ้นแล้วค่ะ ขอบคุณที่ให้ความร่วมมือค่ะ" },
 ];
 
 const EXTRA = [
@@ -246,7 +272,7 @@ let token = null, tokenAt = 0;
 
 /* ---------- toast + ยืนยัน ---------- */
 let toastT;
-function toast(msg, cls, ms){ const t = $("toast"); t.textContent = msg; t.className = "toast " + (cls || ""); clearTimeout(toastT); if (ms !== 0) toastT = setTimeout(() => t.classList.add("hide"), ms || 3500); }
+function toast(msg, cls, ms){ const t = $("toast"); const m = /^(✓|✕) /.exec(msg); t.textContent = m ? msg.slice(2) : msg; if (m) t.insertAdjacentHTML("afterbegin", II(m[1] === "✓" ? "check" : "x")); t.className = "toast " + (cls || ""); clearTimeout(toastT); if (ms !== 0) toastT = setTimeout(() => t.classList.add("hide"), ms || 3500); }
 function confirmBox(q, d){
   return new Promise(res => {
     $("mQ").textContent = q; $("mD").textContent = d || ""; $("modal").classList.remove("hide");
@@ -292,8 +318,8 @@ async function pollStatus(){
     $("st1").textContent = disabled ? "คอมโรงเรียนปิดรับคำสั่งจากมือถือ" : online ? "คอมโรงเรียนออนไลน์อยู่" : "คอมโรงเรียนไม่ได้เชื่อมต่อ";
     if (disabled) $("st2").textContent = "ต้องเปิดสวิตช์ที่คอมโรงเรียนก่อน";
     else if (!online) $("st2").textContent = s && s.at ? "ติดต่อล่าสุด " + new Date(s.at).toLocaleTimeString("th-TH",{hour:"2-digit",minute:"2-digit"}) + " น." : "ยังไม่เคยเชื่อมต่อ";
-    else $("st2").innerHTML = (s.running ? "✓ ระบบกำลังทำงาน" : "⚠ ยังไม่ได้เริ่มระบบ") + "<br>" +
-      (s.playing ? "<b>🔊 กำลังเล่น: " + s.playing.replace(/[<>&]/g, "") + "</b>" : "🔇 ตอนนี้ไม่มีเสียงเล่นอยู่");
+    else $("st2").innerHTML = (s.running ? II("check") + "ระบบกำลังทำงาน" : II("alert") + "ยังไม่ได้เริ่มระบบ") + "<br>" +
+      (s.playing ? "<b>" + II("speaker") + "กำลังเล่น: " + s.playing.replace(/[<>&]/g, "") + "</b>" : II("mute") + "ตอนนี้ไม่มีเสียงเล่นอยู่");
     $("btnStartSys").classList.toggle("hide", !(online && !s.running));
     if (s && s.aero && typeof aeroS !== "undefined"){ aeroS = { on: online && !!s.aero.on, t: s.aero.t || 0, d: s.aero.d || 427, at: Date.now() - (online ? Math.max(0, Date.now() - s.at) : 0) }; aeroRender(); }
   }catch(e){ $("dot").className = "dot off"; $("st1").textContent = "มือถือไม่มีอินเทอร์เน็ต"; $("st2").textContent = ""; }
@@ -324,7 +350,7 @@ async function send(cmd, label){
   pollStatus(); return false;
 }
 function makeBtn(o, cls, onclick){ const b = document.createElement("button"); b.className = "b " + cls; b.innerHTML = '<span class="bi ' + (o.tone||"t1") + '">' + ico(o.ic) + '</span><span class="bl"></span>'; b.querySelector(".bl").textContent = o.label; b.onclick = onclick; return b; }
-MUSIC.forEach(m => $("musicGrid").appendChild(makeBtn(m, "m", async () => {
+MUSIC.forEach(m => $("musicGrid").appendChild(makeBtn(m, "m", m.key === "aero" ? () => { $("aeroModal").classList.remove("hide"); pollStatus(); } : async () => {
   if (await confirmBox("เล่น " + m.label + " ?", "เพลงที่กำลังเล่นอยู่จะหยุด แล้วเล่นเพลงนี้ที่ลำโพงโรงเรียนทันที")) send({ type:"music", key:m.key }, m.label);
 })));
 QUICK.forEach(q => $("quickGrid").appendChild(makeBtn(q, "", async () => {
@@ -340,15 +366,17 @@ $("btnStop").onclick = () => send({ type:"stop" }, "หยุดเสียง�
 
 
 /* ---------- เพลงแอโรบิก ---------- */
+$("aClose").onclick = () => $("aeroModal").classList.add("hide");
+$("aeroModal").onclick = e => { if (e.target.id === "aeroModal") $("aeroModal").classList.add("hide"); };
 let aeroS = { on:false, t:0, d:427, at:0 };
 const fmtT = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
 function aeroRender(){
   const t = aeroS.on ? Math.min(aeroS.d, aeroS.t + (Date.now() - aeroS.at) / 1000) : aeroS.t;
   $("aCur").textContent = fmtT(t); $("aDur").textContent = fmtT(aeroS.d);
   $("aFill").style.width = (aeroS.d ? t / aeroS.d * 100 : 0) + "%";
-  $("aState").textContent = aeroS.on ? "🔊 กำลังเล่นที่ลำโพงโรงเรียน" : (t > 0 ? "⏸ หยุดชั่วคราวอยู่" : "ยังไม่ได้เล่น");
+  $("aState").innerHTML = aeroS.on ? II("speaker") + "กำลังเล่นที่ลำโพงโรงเรียน" : (t > 0 ? II("pause") + "หยุดชั่วคราวอยู่" : "ยังไม่ได้เล่น");
   $("aState").classList.toggle("on", aeroS.on);
-  $("aPlay").innerHTML = aeroS.on ? "⏸<small>หยุด</small>" : "▶<small>เล่น</small>";
+  $("aPlay").innerHTML = aeroS.on ? II("pause") + "<small>หยุด</small>" : II("play") + "<small>เล่น</small>";
 }
 setInterval(aeroRender, 1000);
 document.querySelectorAll(".aero [data-a]").forEach(b => b.onclick = async () => {
@@ -387,10 +415,10 @@ async function startRec(){
     $("recDone").classList.remove("hide"); $("btnRec").classList.add("hide");
   };
   rec.start(); recStart = Date.now();
-  $("btnRec").textContent = "■ หยุดอัด"; $("btnRec").classList.add("on");
+  $("btnRec").innerHTML = II("stop") + "หยุดอัด"; $("btnRec").classList.add("on");
   recTimer = setInterval(() => { const s = (Date.now() - recStart) / 1000; $("recTime").textContent = fmt(s) + " / 1:00"; if (s >= MAX) stopRec(); }, 200);
 }
-function stopRec(){ clearInterval(recTimer); if (rec && rec.state !== "inactive") rec.stop(); $("btnRec").textContent = "● เริ่มอัดเสียง"; $("btnRec").classList.remove("on"); }
+function stopRec(){ clearInterval(recTimer); if (rec && rec.state !== "inactive") rec.stop(); $("btnRec").innerHTML = II("dot") + "เริ่มอัดเสียง"; $("btnRec").classList.remove("on"); }
 $("btnRec").onclick = () => { if (rec && rec.state === "recording") stopRec(); else startRec(); };
 $("btnAgain").onclick = () => { recBlob = null; $("preview").removeAttribute("src"); $("recDone").classList.add("hide"); $("btnRec").classList.remove("hide"); $("recTime").textContent = "0:00"; };
 $("btnSendRec").onclick = async () => {
@@ -402,6 +430,7 @@ $("btnSendRec").onclick = async () => {
 };
 
 document.querySelectorAll(".hi").forEach(h => { const m = {MUSIC:"music",MEGA:"megaphone",SPARK:"sparkles",MIC:"mic",LOCK:"lock",PULSE:"pulse"}[h.textContent]; h.innerHTML = ico(m); });
+document.querySelectorAll("[data-ic]").forEach(x => x.innerHTML = ico(x.dataset.ic));
 document.querySelectorAll(".grid .b").forEach((b, i) => b.style.animationDelay = (i % 12) * 40 + "ms");
 /* ---------- เริ่มต้น ---------- */
 if (!C.apiKey || /ใส่/.test(C.apiKey)){ $("loginErr").textContent = "ยังไม่ได้ตั้งค่า config.js"; }
