@@ -44,8 +44,8 @@ audio{width:100%}
 .err{color:#b42318;font-weight:700;min-height:20px;font-size:14px}
 .toast{position:fixed;left:12px;right:12px;bottom:16px;max-width:536px;margin:0 auto;background:#1b1340;color:#fff;border-radius:16px;padding:14px 16px;font-weight:700;font-size:15px;box-shadow:0 8px 30px rgba(0,0,0,.25);z-index:20}
 .toast.good{background:#0a7d49}.toast.bad{background:#b42318}
-.modal{position:fixed;inset:0;background:rgba(20,10,50,.45);display:flex;align-items:flex-end;justify-content:center;z-index:30;padding:12px}
-.sheet{background:#fff;border-radius:22px;padding:18px;width:100%;max-width:536px}
+.modal{position:fixed;inset:0;background:rgba(20,10,50,.45);display:flex;align-items:center;justify-content:center;z-index:30;padding:12px}
+.sheet{background:#fff;border-radius:24px;padding:22px 20px;box-shadow:0 20px 60px rgba(20,10,50,.35);text-align:center;width:100%;max-width:536px}
 .sheet .q{font-family:"Mitr";font-weight:600;font-size:19px;margin-bottom:6px}
 .sheet .d{font-size:15px;color:#444;margin-bottom:14px;line-height:1.45}
 .hint{font-size:13px;color:#6b6b8a;font-weight:700;margin-top:6px}
@@ -73,7 +73,7 @@ audio{width:100%}
 @keyframes ping{0%{box-shadow:0 0 0 0 #12b76a66}70%{box-shadow:0 0 0 12px #12b76a00}100%{box-shadow:0 0 0 0 #12b76a00}}
 .card{animation:rise .5s both}
 .sheet{animation:up .25s cubic-bezier(.2,1.2,.4,1)}
-@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes up{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -209,6 +209,9 @@ const EXTRA = [
   { key:"N34", ic:"pulse", tone:"t2", icon:"🤸", label:"แอโรบิก รวมที่สนามฟุตบอล", text:"ขอให้นักกีฬาแอโรบิก ไปรวมกันที่สนามฟุตบอล ในเวลานี้ด้วยค่ะ" },
   { key:"N35", ic:"office", tone:"t5", icon:"🏢", label:"แอโรบิก พบครูห้องธุรการ", text:"ขอให้นักกีฬาแอโรบิก มาพบคุณครูที่ห้องธุรการ ในเวลานี้ด้วยค่ะ" },
   { key:"N36", ic:"door", tone:"t7", icon:"🚪", label:"แอโรบิก พบครูห้อง ป.6", text:"ขอให้นักกีฬาแอโรบิก มาพบคุณครูที่ห้องประถมศึกษาปีที่ 6 ในเวลานี้ด้วยค่ะ" },
+  { key:"N50", ic:"flag", tone:"t6", icon:"🚩", label:"นักเรียนทุกคน รวมหน้าเสาธง", text:"ขอเชิญนักเรียนโรงเรียนบ้านท่าสีทุกคน มารวมตัวกันที่หน้าเสาธง ในเวลานี้ด้วยค่ะ" },
+  { key:"N51", ic:"utensils", tone:"t3", icon:"🍽", label:"นักเรียนทุกคน รวมโรงอาหาร", text:"ขอเชิญนักเรียนโรงเรียนบ้านท่าสีทุกคน มารวมตัวกันที่โรงอาหาร ในเวลานี้ด้วยค่ะ" },
+  { key:"N52", ic:"sparkles", tone:"t4", icon:"🎉", label:"ยินดีต้อนรับแขกผู้มีเกียรติ", text:"โรงเรียนบ้านท่าสี ขอต้อนรับแขกผู้มีเกียรติทุกท่าน ด้วยความยินดียิ่งค่ะ ขอขอบพระคุณที่ให้เกียรติมาเยี่ยมชมโรงเรียนของเราในวันนี้ค่ะ" },
 ];
 let st = {}; try{ st = JSON.parse(localStorage.getItem(LS) || "{}"); }catch(e){}
 const save = () => { try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} };
