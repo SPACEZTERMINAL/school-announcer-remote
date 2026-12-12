@@ -74,6 +74,19 @@ audio{width:100%}
 .card{animation:rise .5s both}
 .sheet{animation:up .25s cubic-bezier(.2,1.2,.4,1)}
 @keyframes up{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+
+.aerobar{display:flex;align-items:center;gap:10px;font:600 15px "Mitr";font-variant-numeric:tabular-nums}
+.track{flex:1;height:10px;border-radius:6px;background:#efeaff;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#ec6fb3,#a15cf0);transition:width .5s linear}
+.astate{text-align:center;font-weight:800;font-size:14px;color:#8a89a6;margin:8px 0 10px}
+.astate.on{color:#c2308f}
+.actl{display:grid;grid-template-columns:1fr 1fr 1.3fr 1fr 1fr;gap:7px}
+.ab{border:0;border-radius:14px;background:#f6f5ff;color:#2a1466;font:800 20px "Sarabun";padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid #ecebf7}
+.ab small{font-size:12px;font-weight:800;color:#6b6b8a}
+.ab.play{background:linear-gradient(135deg,#ec6fb3,#a15cf0);color:#fff;border:0;box-shadow:0 5px 14px #ec6fb355}
+.ab.play small{color:#ffffffd9}
+.ab:active,.astop:active{transform:scale(.95)}
+.astop{width:100%;margin-top:8px;border:0;border-radius:14px;padding:11px;font:800 15px "Sarabun";color:#e5484d;background:#fdeceb}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head><body>
@@ -103,6 +116,20 @@ audio{width:100%}
     <div class="card">
       <h2><span class="hi t3">MUSIC</span>เล่นเพลง <small>ไม่มีเสียงบอกเวลา</small></h2>
       <div class="grid" id="musicGrid"></div>
+    </div>
+
+    <div class="card aero">
+      <h2><span class="hi t2">PULSE</span>เพลงแอโรบิก <small>รอบเขต 69</small></h2>
+      <div class="aerobar"><span id="aCur">0:00</span><div class="track"><div class="fill" id="aFill"></div></div><span id="aDur">7:07</span></div>
+      <div class="astate" id="aState">ยังไม่ได้เล่น</div>
+      <div class="actl">
+        <button class="ab" data-a="back10">⏪<small>10 วิ</small></button>
+        <button class="ab" data-a="back5">◀<small>5 วิ</small></button>
+        <button class="ab play" data-a="toggle" id="aPlay">▶<small>เล่น</small></button>
+        <button class="ab" data-a="fwd5">▶<small>5 วิ</small></button>
+        <button class="ab" data-a="fwd10">⏩<small>10 วิ</small></button>
+      </div>
+      <button class="astop" data-a="stop">■ หยุดและกลับไปต้นเพลง</button>
     </div>
 
     <div class="card">
@@ -268,6 +295,7 @@ async function pollStatus(){
     else $("st2").innerHTML = (s.running ? "✓ ระบบกำลังทำงาน" : "⚠ ยังไม่ได้เริ่มระบบ") + "<br>" +
       (s.playing ? "<b>🔊 กำลังเล่น: " + s.playing.replace(/[<>&]/g, "") + "</b>" : "🔇 ตอนนี้ไม่มีเสียงเล่นอยู่");
     $("btnStartSys").classList.toggle("hide", !(online && !s.running));
+    if (s && s.aero && typeof aeroS !== "undefined"){ aeroS = { on: online && !!s.aero.on, t: s.aero.t || 0, d: s.aero.d || 427, at: Date.now() - (online ? Math.max(0, Date.now() - s.at) : 0) }; aeroRender(); }
   }catch(e){ $("dot").className = "dot off"; $("st1").textContent = "มือถือไม่มีอินเทอร์เน็ต"; $("st2").textContent = ""; }
 }
 setInterval(() => { if (st.refresh && !document.hidden) pollStatus(); }, 8000);
@@ -309,6 +337,27 @@ $("btnStartSys").onclick = async () => {
   if (await confirmBox("เริ่มระบบที่คอมโรงเรียน?", "ตารางเวลาประจำวันจะเริ่มทำงาน เหมือนกดปุ่ม “เริ่มระบบ” ที่คอม")) send({ type:"start" }, "เริ่มระบบ");
 };
 $("btnStop").onclick = () => send({ type:"stop" }, "หยุดเสียงทั้งหมด");
+
+
+/* ---------- เพลงแอโรบิก ---------- */
+let aeroS = { on:false, t:0, d:427, at:0 };
+const fmtT = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+function aeroRender(){
+  const t = aeroS.on ? Math.min(aeroS.d, aeroS.t + (Date.now() - aeroS.at) / 1000) : aeroS.t;
+  $("aCur").textContent = fmtT(t); $("aDur").textContent = fmtT(aeroS.d);
+  $("aFill").style.width = (aeroS.d ? t / aeroS.d * 100 : 0) + "%";
+  $("aState").textContent = aeroS.on ? "🔊 กำลังเล่นที่ลำโพงโรงเรียน" : (t > 0 ? "⏸ หยุดชั่วคราวอยู่" : "ยังไม่ได้เล่น");
+  $("aState").classList.toggle("on", aeroS.on);
+  $("aPlay").innerHTML = aeroS.on ? "⏸<small>หยุด</small>" : "▶<small>เล่น</small>";
+}
+setInterval(aeroRender, 1000);
+document.querySelectorAll(".aero [data-a]").forEach(b => b.onclick = async () => {
+  const a = b.dataset.a;
+  if (a === "toggle" && !aeroS.on && !(await confirmBox("เล่นเพลงแอโรบิก?", "เพลงจะดังที่ลำโพงโรงเรียน (เพลงอื่นที่เล่นอยู่จะหยุด)"))) return;
+  const label = { toggle: aeroS.on ? "หยุดเพลงแอโรบิก" : "เล่นเพลงแอโรบิก", back10:"ถอยหลัง 10 วิ", back5:"ถอยหลัง 5 วิ", fwd5:"ข้าม 5 วิ", fwd10:"ข้าม 10 วิ", stop:"หยุดเพลงแอโรบิก" }[a];
+  if (a.startsWith("back") || a.startsWith("fwd")){ const n = Number(a.replace(/\D/g, "")) * (a.startsWith("back") ? -1 : 1); aeroS.t = Math.max(0, aeroS.t + (aeroS.on ? (Date.now() - aeroS.at) / 1000 : 0) + n); aeroS.at = Date.now(); aeroRender(); }
+  send({ type:"aero", key:a }, label);
+});
 
 /* ---------- อัดเสียง ---------- */
 let actx = null, rec = null, chunks = [], recBlob = null, recTimer = null, recStart = 0, stream = null;
@@ -352,7 +401,7 @@ $("btnSendRec").onclick = async () => {
   if (await send({ type:"rec", audio:dataUrl }, "เสียงที่อัด")) $("btnAgain").click();
 };
 
-document.querySelectorAll(".hi").forEach(h => { const m = {MUSIC:"music",MEGA:"megaphone",SPARK:"sparkles",MIC:"mic",LOCK:"lock"}[h.textContent]; h.innerHTML = ico(m); });
+document.querySelectorAll(".hi").forEach(h => { const m = {MUSIC:"music",MEGA:"megaphone",SPARK:"sparkles",MIC:"mic",LOCK:"lock",PULSE:"pulse"}[h.textContent]; h.innerHTML = ico(m); });
 document.querySelectorAll(".grid .b").forEach((b, i) => b.style.animationDelay = (i % 12) * 40 + "ms");
 /* ---------- เริ่มต้น ---------- */
 if (!C.apiKey || /ใส่/.test(C.apiKey)){ $("loginErr").textContent = "ยังไม่ได้ตั้งค่า config.js"; }
