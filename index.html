@@ -18,6 +18,11 @@ h1{font-family:"Mitr";font-weight:600;font-size:20px;margin:0;line-height:1.2}
 .card{background:#fff;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 4px 18px rgba(60,40,140,.08)}
 .card h2{font-family:"Mitr";font-weight:600;font-size:17px;margin:0 0 10px}
 .status{display:flex;align-items:center;gap:12px}
+.colorcard{margin-top:14px;border:2px dashed #d9d3ff;background:linear-gradient(135deg,#fff,#fff6fb)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cb{display:flex;align-items:center;gap:6px;border:1px solid #ece8f8;border-radius:14px;padding:12px 7px;font:inherit;font-weight:800;font-size:clamp(13px,4vw,16px);white-space:nowrap;background:#fff;color:#2a1466}
+.cb:active{transform:scale(.96)}
+.cd{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgba(0,0,0,.14)}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:18px 16px 16px;margin-bottom:12px;color:#fff;box-shadow:0 10px 28px rgba(60,40,140,.18);background:linear-gradient(135deg,#8b8aa3,#b4b3c6);transition:background .4s}
 .hero .hrow{display:flex;align-items:center;gap:14px}
 .hero .hic{width:62px;height:62px;border-radius:20px;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none;position:relative}
@@ -177,6 +182,11 @@ audio{width:100%}
     </div>
 
     <button class="stop" id="btnStop"><span class="ii" data-ic="stop"></span>หยุดเสียงทั้งหมด</button>
+
+    <div class="card colorcard">
+      <h2><span class="hi t5">BROOM</span>เข้าเขตรับผิดชอบ <small>แยกตามสี · พูด 2 รอบ</small></h2>
+      <div class="cgrid" id="colorGrid"></div>
+    </div>
   </div>
 </div>
 
@@ -297,7 +307,6 @@ const EXTRA = [
   { key:"N50", ic:"flag", tone:"t6", icon:"🚩", label:"นักเรียนทุกคน รวมหน้าเสาธง", text:"ขอเชิญนักเรียนโรงเรียนบ้านท่าสีทุกคน มารวมตัวกันที่หน้าเสาธง ในเวลานี้ด้วยค่ะ" },
   { key:"N51", ic:"utensils", tone:"t3", icon:"🍽", label:"นักเรียนทุกคน รวมโรงอาหาร", text:"ขอเชิญนักเรียนโรงเรียนบ้านท่าสีทุกคน มารวมตัวกันที่โรงอาหาร ในเวลานี้ด้วยค่ะ" },
   { key:"N52", ic:"sparkles", tone:"t4", icon:"🎉", label:"ยินดีต้อนรับแขกผู้มีเกียรติ", text:"โรงเรียนบ้านท่าสี ขอต้อนรับแขกผู้มีเกียรติทุกท่าน ด้วยความยินดียิ่งค่ะ ขอขอบพระคุณที่ให้เกียรติมาเยี่ยมชมโรงเรียนของเราในวันนี้ค่ะ" },
-  { key:"N60", ic:"broom", tone:"t6", icon:"🧹", label:"นักเรียนสีชมพู เข้าเขตรับผิดชอบ", text:"ขอให้นักเรียนสีชมพู เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
 ];
 let st = {}; try{ st = JSON.parse(localStorage.getItem(LS) || "{}"); }catch(e){}
 const save = () => { try{ localStorage.setItem(LS, JSON.stringify(st)); }catch(e){} };
@@ -421,6 +430,26 @@ MUSIC.forEach(m => $("musicGrid").appendChild(makeBtn(m, "m", m.key === "aero" ?
 QUICK.forEach(q => $("quickGrid").appendChild(makeBtn(q, "", async () => {
   if (await confirmBox("ประกาศ " + q.label + " ?", "“" + q.text + "”")) send({ type:"quick", key:q.key }, q.label);
 })));
+const COLORS = [
+  { key:"S01", hex:"#e5484d", label:"สีแดง", text:"ขอให้นักเรียนสีแดง เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S02", hex:"#f5801f", label:"สีส้ม", text:"ขอให้นักเรียนสีส้ม เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S03", hex:"#f5c518", label:"สีเหลือง", text:"ขอให้นักเรียนสีเหลือง เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S04", hex:"#22b35e", label:"สีเขียว", text:"ขอให้นักเรียนสีเขียว เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S05", hex:"#38b6f5", label:"สีฟ้า", text:"ขอให้นักเรียนสีฟ้า เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S06", hex:"#2246c9", label:"สีน้ำเงิน", text:"ขอให้นักเรียนสีน้ำเงิน เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S07", hex:"#8b4de0", label:"สีม่วง", text:"ขอให้นักเรียนสีม่วง เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S08", hex:"#f06aa8", label:"สีชมพู", text:"ขอให้นักเรียนสีชมพู เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S09", hex:"#ffffff", label:"สีขาว", text:"ขอให้นักเรียนสีขาว เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S10", hex:"#222222", label:"สีดำ", text:"ขอให้นักเรียนสีดำ เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S11", hex:"#9a9aa8", label:"สีเทา", text:"ขอให้นักเรียนสีเทา เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" },
+  { key:"S12", hex:"#8a5a32", label:"สีน้ำตาล", text:"ขอให้นักเรียนสีน้ำตาล เข้าประจำบริเวณเขตรับผิดชอบของตัวเอง ในเวลานี้ด้วยค่ะ" }
+];
+COLORS.forEach(q => {
+  const b = document.createElement("button"); b.className = "cb";
+  b.innerHTML = '<span class="cd" style="background:' + q.hex + '"></span><span></span>'; b.lastChild.textContent = q.label;
+  b.onclick = async () => { if (await confirmBox("ประกาศ นักเรียน" + q.label + " ?", "“" + q.text + "”")) send({ type:"quick", key:q.key }, "นักเรียน" + q.label); };
+  $("colorGrid").appendChild(b);
+});
 EXTRA.forEach(q => $("extraGrid").appendChild(makeBtn(q, "", async () => {
   if (await confirmBox("ประกาศ " + q.label + " ?", "“" + q.text + "”")) send({ type:"quick", key:q.key }, q.label);
 })));
@@ -494,7 +523,7 @@ $("btnSendRec").onclick = async () => {
   if (await send({ type:"rec", audio:dataUrl }, "เสียงที่อัด")) $("btnAgain").click();
 };
 
-document.querySelectorAll(".hi").forEach(h => { const m = {MUSIC:"music",MEGA:"megaphone",SPARK:"sparkles",MIC:"mic",LOCK:"lock",PULSE:"pulse"}[h.textContent]; h.innerHTML = ico(m); });
+document.querySelectorAll(".hi").forEach(h => { const m = {MUSIC:"music",MEGA:"megaphone",SPARK:"sparkles",MIC:"mic",LOCK:"lock",PULSE:"pulse"}[h.textContent] || h.textContent.toLowerCase(); h.innerHTML = ico(m); });
 document.querySelectorAll("[data-ic]").forEach(x => x.innerHTML = ico(x.dataset.ic));
 document.querySelectorAll(".grid .b").forEach((b, i) => b.style.animationDelay = (i % 12) * 40 + "ms");
 /* ---------- เริ่มต้น ---------- */
